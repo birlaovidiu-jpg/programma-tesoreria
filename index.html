@@ -933,6 +933,11 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
   border-radius:2px;box-shadow:0 6px 26px rgba(0,0,0,.16);background:#fff}
 #a5Host img.a5img{cursor:zoom-in}
 #zoomRic{position:fixed;inset:0;z-index:99999;background:rgba(10,14,20,.96);display:flex;align-items:center;justify-content:center;cursor:zoom-out;-webkit-tap-highlight-color:transparent}
+#zoomRic .zn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;min-width:64px;min-height:64px;padding:8px 10px;border:0;border-radius:16px;background:rgba(255,255,255,.88);color:#15202b;font-weight:800;font-size:34px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+#zoomRic .zn small{font-size:12px;font-weight:800}
+#zoomRic .zn:disabled{opacity:.3;cursor:default}
+#zoomRic #znPrev{left:12px}
+#zoomRic #znNext{right:12px}
 #zoomRic img{width:100vw;height:100vh;height:100dvh;object-fit:contain;background:transparent;box-shadow:none;border-radius:0}
 .a5{
   width:148mm;min-height:210mm;background:#fff;color:#15202b;flex:0 0 auto;
@@ -2617,7 +2622,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.11', VERSIONE_DATA='21 novembre 2026';
+const VERSIONE='16.12', VERSIONE_DATA='22 novembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -5432,15 +5437,34 @@ function fitA5(){
 }
 /* RICEVUTA A TUTTO SCHERMO: toccando la ricevuta aperta si ingrandisce quanto lo schermo; un altro tocco (o Esc) la chiude */
 function chiudiZoomRic(){ document.getElementById('zoomRic')?.remove() }
+/* nella proiezione ci sono anche «Precedente» e «Successiva»: girano la ricevuta aperta sotto e ridisegnano il foglio */
+function aggiornaZoomRic(){
+  const z=document.getElementById('zoomRic'); if(!z) return;
+  const img=document.querySelector('#a5Host img.a5img');
+  if(img){ const t=z.querySelector('img'); t.src=img.src; t.alt=img.alt }
+  const p=$('mvPrev'), n=$('mvNext');
+  z.querySelector('#znPrev').disabled=!!(p&&p.disabled);
+  z.querySelector('#znNext').disabled=!!(n&&n.disabled);
+}
+function zoomRicVai(passo,e){
+  e.stopPropagation();
+  sfogliaRicevuta(passo);
+  aggiornaZoomRic();
+}
 document.addEventListener('click',e=>{
   const img=e.target?.closest?.('#a5Host img.a5img');
   if(!img) return;
   chiudiZoomRic();
   const d=document.createElement('div'); d.id='zoomRic';
-  d.innerHTML='<img alt="'+esc(img.alt||'Ricevuta')+'">';
-  d.firstChild.src=img.src;
+  d.innerHTML='<button type="button" class="zn" id="znPrev" title="La ricevuta precedente">‹<small>Precedente</small></button>'
+    +'<img alt="'+esc(img.alt||'Ricevuta')+'">'
+    +'<button type="button" class="zn" id="znNext" title="La ricevuta successiva">›<small>Successiva</small></button>';
+  d.querySelector('img').src=img.src;
   d.addEventListener('click',chiudiZoomRic);
+  d.querySelector('#znPrev').addEventListener('click',ev=>zoomRicVai(-1,ev));
+  d.querySelector('#znNext').addEventListener('click',ev=>zoomRicVai(1,ev));
   document.body.appendChild(d);
+  aggiornaZoomRic();
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('zoomRic')){ chiudiZoomRic(); e.stopPropagation() } },true);
 function viewReceipt(id){
@@ -11728,8 +11752,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Ricevuta aperta · toccandola si ingrandisce a tutto schermo; un altro tocco la richiude.',
-  'Contributo Chiesa · il mese proposto è sempre quello dopo l\'ultimo pagato, anche a cavallo d\'anno; l\'importo esatto si scrive da solo (quota × mesi × persone).'
+  'Ricevuta a tutto schermo · ora ci sono anche i pulsanti Precedente e Successiva per passare da una ricevuta all\'altra.'
 ];
 function avvisoAggiornamento(){
   let visto=null;
