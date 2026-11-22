@@ -2622,7 +2622,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.12', VERSIONE_DATA='22 novembre 2026';
+const VERSIONE='16.13', VERSIONE_DATA='22 novembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -5551,7 +5551,16 @@ function viewReceipt(id){
    che si vede nell'elenco delle Ricevute, filtri compresi; se la ricevuta
    aperta non e' in quell'elenco — perche' e' stata trovata dalla ricerca o dai
    Movimenti — si sfogliano tutte, per numero. */
+/* L'ELENCO CHE HAI DAVANTI: aperta dal rapporto cliccabile o dalla scheda di
+   un contribuente/fornitore, la ricevuta si sfoglia SOLO dentro quell'elenco,
+   non nella fila di tutte le ricevute. Si azzera quando la ricevuta si chiude. */
+let listaVista=null;
+function apriRicevutaDa(id,lista){
+  listaVista=(lista&&lista.length)?lista.slice():null;
+  viewReceipt(id);
+}
 function elencoDaSfogliare(){
+  if(listaVista&&listaVista.includes(viewId)) return listaVista;
   /* aperta dalla scheda di una persona si sfogliano le SUE ricevute, quelle
      del periodo che ha scelto: e' l'elenco che ha davanti */
   if($('mPerson')?.classList.contains('show')&&elencoPersona.includes(viewId)) return elencoPersona;
@@ -9353,7 +9362,7 @@ function mostraRicClic(btn,i,n){
     }).join('');
   el.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-function vediRicClic(n,j){ const x=clicVoci[n]?.ric?.[j]; if(x) viewReceipt(x.r.id) }
+function vediRicClic(n,j){ const x=clicVoci[n]?.ric?.[j]; if(x) apriRicevutaDa(x.r.id,clicVoci[n].ric.map(y=>y.r.id)) }
 let deckImgs=null,deckI=0;
 function buildDeck(){
   if(deckImgs) return deckImgs;
@@ -9922,7 +9931,7 @@ function renderPerson(){
         })()}</td>
         <td>${esc([...new Set(r.lines.map(l=>l.box))].join(', '))}</td>
         <td class="amt">${euro(r.total)}</td>
-        <td><button class="btn light sm" onclick="viewReceipt(${r.id})">Apri</button></td></tr>`).join('')
+        <td><button class="btn light sm" onclick="apriRicevutaDa(${r.id},elencoPersona)">Apri</button></td></tr>`).join('')
         :'<tr><td colspan="6" class="empty">Nessuna ricevuta in questo periodo.</td></tr>'}</tbody></table></div>`;
 
   $('mpFoot').innerHTML=`
@@ -11752,7 +11761,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Ricevuta a tutto schermo · ora ci sono anche i pulsanti Precedente e Successiva per passare da una ricevuta all\'altra.'
+  'Ricevute · aperte dal rapporto cliccabile o dalla scheda di un contribuente o fornitore, Precedente e Successiva scorrono solo le ricevute di quell\'elenco.'
 ];
 function avvisoAggiornamento(){
   let visto=null;
@@ -20202,6 +20211,7 @@ function svuotaRicercheIn(root){
 }
 function closeModal(id){
   const m=$(id);
+  if(id==='mView') listaVista=null;
   m.classList.remove('show');
   svuotaRicercheIn(m);
 }
