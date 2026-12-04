@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.14
+Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.15
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -67,3 +67,15 @@ Richiesta di Ovidiu: nel modulo della ricevuta (entrata e uscita) i campi devono
 - Provato nel browser del Mac (entrata e uscita); **non ancora sull'iPad**.
 - Nota: in questa sessione i file sul Desktop erano solo in iCloud (disco quasi pieno, download
   impossibile): il lavoro è partito dalla copia su GitHub (identica a v16.13 locale, 7.615.430 byte).
+
+## v16.15 · Ricevuta: più spazio alle righe (4 dicembre 2026)
+Richiesta di Ovidiu: nome contribuente/fornitore sulla stessa riga della data, ordine **nome – data – numero**;
+più spazio alle righe; campi in basso più stretti; i tre pulsanti in fondo restano dove sono ma
+**centrati in verticale nella barra bianca** (prima attaccati al grigio).
+- HTML: in `#mReceipt` il primo `.grid` ora è `.grid.rtesta` con `.rnome` (contiene `#rName`, la tendina
+  `.ndrop` e `#rNameLab`), `.rdata`, `.rnum`. Gli id non sono cambiati. Il grid di note/allegati è `.grid.rbasso`.
+- CSS: blocco «PIU' SPAZIO ALLE RIGHE (v16.15)» subito dopo quello v16.14. Colonne `1fr 158px 214px`
+  (a 214 px la scritta «Numero ricevuta · automatico» entra intera). Sotto 640 px: nome sopra, data+numero sotto.
+- Note 46 px di altezza, pulsanti allegati 36 px, spiegazione allegati 11 px; margini ridotti.
+- `.sheet-foot` della ricevuta: imbottitura 8 px sopra e sotto (+ bordo di sicurezza solo se `--giu`).
+- Provato nel browser del Mac (largo e telefono); **non ancora sull'iPad**.

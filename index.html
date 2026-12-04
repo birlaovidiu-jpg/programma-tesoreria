@@ -806,6 +806,29 @@ input.filtro-on,select.filtro-on{background:#f1f6fb!important;border-color:#a9c3
 /* righe bloccate: restano spente come prima */
 #mReceipt .line.lockrow{background:#dfe4ea;border-color:#c3ccd7;box-shadow:none}
 #mReceipt .line.lockrow input, #mReceipt .line.lockrow select{background-color:#e9edf2;border-color:#cfd8e3;color:#5b6672;box-shadow:none}
+/* ===== RICEVUTA · PIU' SPAZIO ALLE RIGHE (v16.15) =====
+   · Nome, Data e Numero sulla STESSA riga, in quest'ordine: il nome prende
+     lo spazio che resta, data e numero hanno la loro misura. Sul telefono
+     il nome va sopra e data + numero sotto, affiancati.
+   · Note, allegati e spiegazione in fondo più stretti: meno spazio sprecato.
+   · I pulsanti in fondo restano dove sono ma scendono al centro della barra
+     bianca: prima erano attaccati al grigio di sopra. */
+#mReceipt .grid.rtesta{grid-template-columns:minmax(0,1fr) 158px 214px;gap:9px;align-items:end}
+#mReceipt .grid.rtesta .field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.03em}
+@media (max-width:640px){
+  #mReceipt .grid.rtesta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #mReceipt .grid.rtesta .rnome{grid-column:1/-1}
+}
+#mReceipt .grid.rtesta .field label{margin-bottom:3px}
+#mReceipt .grid.rtesta input{padding-top:9px;padding-bottom:9px}
+#mReceipt .grid.rbasso{gap:8px}
+#mReceipt .grid.rbasso .field label{margin-bottom:3px}
+#mReceipt #rNotes{min-height:46px;height:46px;padding:9px 12px}
+#mReceipt .grid.rbasso .toolbar{gap:6px}
+#mReceipt .grid.rbasso .toolbar .btn{min-height:36px;padding:7px 10px;font-size:12.5px}
+#mReceipt #attConta{margin-top:5px!important}
+#mReceipt .grid.rbasso .note{margin-top:5px!important;padding:6px 10px;font-size:11px!important;line-height:1.35}
+#mReceipt .sheet-foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom) * var(--giu,1))}
 .sheet-head small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
 .sheet-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:15px;min-height:0}
 /* la riga in cui si scrive la ricerca: sempre in cima, sempre visibile */
@@ -2104,20 +2127,20 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
       <button class="btn red sm" onclick="closeModal('mReceipt')">✕</button>
     </div>
     <div class="sheet-body">
-      <div class="grid">
-        <div class="field"><label>Data</label><input id="rDate" type="date" onchange="dataCambiata()"></div>
-        <div class="field"><label>Numero ricevuta · automatico</label><input id="rNumber" readonly></div>
-        <div class="field wide"><label id="rNameLab">Contribuente</label>
+      <div class="grid rtesta">
+        <div class="field rnome"><label id="rNameLab">Contribuente</label>
           <div class="nwrap">
             <input id="rName" autocomplete="off" placeholder="Scrivi o scegli un nome e cognome per intero"
                    oninput="filtraNomi();rinfrescaMesi()" onfocus="apriNomi()" onkeydown="tastiNomi(event)">
             <button type="button" class="ncar" id="rNameCar" onclick="giraNomi(event)" tabindex="-1" aria-label="Elenco dei nomi">▾</button>
             <div class="ndrop" id="rNameDrop" hidden></div>
           </div></div>
+        <div class="field rdata"><label>Data</label><input id="rDate" type="date" onchange="dataCambiata()"></div>
+        <div class="field rnum"><label>Numero ricevuta · automatico</label><input id="rNumber" readonly></div>
       </div>
 
-      <div id="rLockNote" style="margin-top:14px"></div>
-      <div style="margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div id="rLockNote" style="margin-top:8px"></div>
+      <div style="margin:10px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <b style="font-size:14px">Dettaglio · fino a 40 righe</b>
       </div>
       <div class="lines" id="lines"></div>
@@ -2134,7 +2157,7 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
         <span>Totale ricevuta</span><b id="rTotal">€ 0,00</b>
       </div>
 
-      <div class="grid" style="margin-top:14px">
+      <div class="grid rbasso" style="margin-top:10px">
         <div class="field wide"><label>Note</label><textarea id="rNotes" placeholder="Note aggiuntive che compaiono sulla ricevuta"></textarea></div>
         <div class="field wide"><label>Allegati · PDF e foto</label>
           <div class="toolbar">
@@ -2659,7 +2682,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.14', VERSIONE_DATA='4 dicembre 2026';
+const VERSIONE='16.15', VERSIONE_DATA='4 dicembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -11798,7 +11821,8 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Ricevute · la finestra per scrivere una ricevuta, in entrata e in uscita, ha ora il fondo grigio e i campi bianchi con il bordo marcato: si vede subito dove scrivere, e la casella in cui stai scrivendo si accende di blu.'
+  'Ricevute · nome, data e numero ora stanno sulla stessa riga in cima, e note e allegati in fondo sono più stretti: resta più spazio per le righe della ricevuta.',
+  'Ricevute · fondo grigio e campi bianchi con il bordo marcato; la casella in cui scrivi si accende di blu. I pulsanti in fondo sono centrati nella barra bianca.'
 ];
 function avvisoAggiornamento(){
   let visto=null;
