@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.17
+Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.18
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -94,3 +94,10 @@ Stessi blocchi CSS e stessa riga nome-data-numero; la regola della barra dei pul
   subito dopo `$('mReceipt').classList.add('show')`, per le note già scritte.
 - CSS: `#mReceipt #rNotes` con `overflow:hidden;resize:none`.
 - Provato nel browser del Mac: vuota 46 px, quattro righe 114 px, svuotata torna 46. Non ancora su iPad.
+
+## v16.18 · Pagina Ricevute · filtri con più contrasto (4 dicembre 2026)
+- Il primo `.card` di `#receipts` ora è `.card.filtri`. Blocco CSS «PAGINA RICEVUTE · RIQUADRO DEI FILTRI CON
+  PIU' CONTRASTO», subito prima di quello della finestra ricevuta: fondo `#dde2e9`, caselle bianche bordo
+  1.5px `#a9b5c4`, alone blu in scrittura, `.seg` `#c5cdd8`, pillole con bordo marcato (l'attiva resta nera),
+  riquadri Dal/Al con bordo marcato e alone blu (`:focus-within`). `.filtro-on` invariato (ha `!important`).
+- Uguale anche in campo V4.17 e sdarm-conf v2.17. Provato nel browser del Mac. Non ancora su iPad.
