@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.15
+Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.16
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -79,3 +79,7 @@ più spazio alle righe; campi in basso più stretti; i tre pulsanti in fondo res
 - Note 46 px di altezza, pulsanti allegati 36 px, spiegazione allegati 11 px; margini ridotti.
 - `.sheet-foot` della ricevuta: imbottitura 8 px sopra e sotto (+ bordo di sicurezza solo se `--giu`).
 - Provato nel browser del Mac (largo e telefono); **non ancora sull'iPad**.
+
+## v16.16 · Data larga come il numero (4 dicembre 2026)
+- `#mReceipt .grid.rtesta` ora `minmax(0,1fr) 214px 214px`: Data e Numero uguali, il nome si stringe
+  di conseguenza (su schermo da 800 px: nome 534, data 214, numero 214). Telefono invariato.
