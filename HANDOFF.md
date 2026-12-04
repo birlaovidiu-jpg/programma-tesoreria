@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 15 novembre 2026 · Versione 16.4
+Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.14
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -53,3 +53,17 @@ mensile, rapporti al Campo, analisi.
 ## Prossimi passi / domande aperte
 - Provare su iPad i punti 1 e 2.
 - Quota diversa per ospiti/esenti? Ora ogni persona paga la quota piena.
+
+## v16.14 · Finestra della ricevuta: fondo grigio, campi bianchi (4 dicembre 2026)
+Richiesta di Ovidiu: nel modulo della ricevuta (entrata e uscita) i campi devono risaltare.
+- Solo CSS, tutto sotto `#mReceipt` (cerca «FONDO GRIGIO, CAMPI BIANCHI»), subito dopo le regole
+  `.sheet-head.rec-in/.rec-out`. Le altre finestre non cambiano.
+- Corpo `#dde2e9`; righe del dettaglio `#f6f8fb` con bordo `#c4cdd8`; caselle bianche, bordo 1.5px
+  `#a9b5c4` e ombra interna; al passaggio del dito/mouse bordo più scuro; **in scrittura alone blu**.
+- Sola lettura (numero automatico) grigio `#d3d9e1` senza bordo; righe bloccate (`.lockrow`) spente come prima.
+- Trappola: i selettori con `:not(...)` alzano la specificità — la regola `:focus` e `[readonly]`
+  devono avere la stessa catena di `:not`, se no non vincono (era successo nella prima prova).
+- `VERSIONE` 16.14, `NOVITA` riscritta. `sw.js` invariato.
+- Provato nel browser del Mac (entrata e uscita); **non ancora sull'iPad**.
+- Nota: in questa sessione i file sul Desktop erano solo in iCloud (disco quasi pieno, download
+  impossibile): il lavoro è partito dalla copia su GitHub (identica a v16.13 locale, 7.615.430 byte).
