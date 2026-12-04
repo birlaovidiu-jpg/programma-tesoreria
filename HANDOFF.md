@@ -83,3 +83,7 @@ più spazio alle righe; campi in basso più stretti; i tre pulsanti in fondo res
 ## v16.16 · Data larga come il numero (4 dicembre 2026)
 - `#mReceipt .grid.rtesta` ora `minmax(0,1fr) 214px 214px`: Data e Numero uguali, il nome si stringe
   di conseguenza (su schermo da 800 px: nome 534, data 214, numero 214). Telefono invariato.
+
+## Portato anche in campo (V4.15) e sdarm-conf (v2.15) · 4 dicembre 2026
+Stessi blocchi CSS e stessa riga nome-data-numero; la regola della barra dei pulsanti
+(`#mReceipt .sheet-foot`) non serve là, perché la ricevuta non è a tutta altezza.
