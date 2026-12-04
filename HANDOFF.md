@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.16
+Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.17
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -87,3 +87,10 @@ più spazio alle righe; campi in basso più stretti; i tre pulsanti in fondo res
 ## Portato anche in campo (V4.15) e sdarm-conf (v2.15) · 4 dicembre 2026
 Stessi blocchi CSS e stessa riga nome-data-numero; la regola della barra dei pulsanti
 (`#mReceipt .sheet-foot`) non serve là, perché la ricevuta non è a tutta altezza.
+
+## v16.17 · Note che si allungano (anche campo V4.16, sdarm-conf v2.16) (4 dicembre 2026)
+- `#rNotes` ha `rows="1"` (senza, con `height:auto` la casella vuota misura due righe) e `oninput="allungaNote()"`.
+- `allungaNote()` sta subito prima di `openReceipt`: altezza = max(46, scrollHeight+3); si chiama anche
+  subito dopo `$('mReceipt').classList.add('show')`, per le note già scritte.
+- CSS: `#mReceipt #rNotes` con `overflow:hidden;resize:none`.
+- Provato nel browser del Mac: vuota 46 px, quattro righe 114 px, svuotata torna 46. Non ancora su iPad.

@@ -823,7 +823,7 @@ input.filtro-on,select.filtro-on{background:#f1f6fb!important;border-color:#a9c3
 #mReceipt .grid.rtesta input{padding-top:9px;padding-bottom:9px}
 #mReceipt .grid.rbasso{gap:8px}
 #mReceipt .grid.rbasso .field label{margin-bottom:3px}
-#mReceipt #rNotes{min-height:46px;height:46px;padding:9px 12px}
+#mReceipt #rNotes{min-height:46px;height:46px;padding:9px 12px;overflow:hidden;resize:none}
 #mReceipt .grid.rbasso .toolbar{gap:6px}
 #mReceipt .grid.rbasso .toolbar .btn{min-height:36px;padding:7px 10px;font-size:12.5px}
 #mReceipt #attConta{margin-top:5px!important}
@@ -2158,7 +2158,7 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
       </div>
 
       <div class="grid rbasso" style="margin-top:10px">
-        <div class="field wide"><label>Note</label><textarea id="rNotes" placeholder="Note aggiuntive che compaiono sulla ricevuta"></textarea></div>
+        <div class="field wide"><label>Note</label><textarea id="rNotes" rows="1" oninput="allungaNote()" placeholder="Note aggiuntive che compaiono sulla ricevuta"></textarea></div>
         <div class="field wide"><label>Allegati · PDF e foto</label>
           <div class="toolbar">
             <label class="btn gold sm" style="flex:1 1 150px">📷 Scatta una foto
@@ -2682,7 +2682,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.16', VERSIONE_DATA='4 dicembre 2026';
+const VERSIONE='16.17', VERSIONE_DATA='4 dicembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -3910,6 +3910,15 @@ async function ricevuteListaCondividi(){
 }
 
 /* ---------- MODALE RICEVUTA ---------- */
+/* LA CASELLA DELLE NOTE SI ALLUNGA MENTRE SI SCRIVE.
+   Parte bassa (una riga) e a ogni a capo cresce quanto serve, così tutto
+   il testo si vede senza scorrere dentro la casella. Si chiama anche quando
+   si apre la ricevuta, per le note già scritte. */
+function allungaNote(){
+  const t=$('rNotes'); if(!t) return;
+  t.style.height='auto';
+  t.style.height=Math.max(46,t.scrollHeight+3)+'px';
+}
 function openReceipt(type,editId){
   const editing=state.receipts.find(r=>r.id===editId);
   draft={type:editing?editing.type:type,id:editing?editing.id:null,attachments:editing?[...(editing.attachments||[])]:[]};
@@ -3938,6 +3947,7 @@ function openReceipt(type,editId){
   renderAtt(); calcTotal(); aggiornaBlocco();
   $('mReceipt').classList.toggle('sopra',!!$('mPerson')?.classList.contains('show'));
   $('mReceipt').classList.add('show');
+  allungaNote();
 }
 /* il numero segue il tipo e l'anno della data · sulle ricevute già registrate resta quello di allora */
 function syncNumber(){
@@ -11821,9 +11831,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Ricevute · la casella della data è larga quanto quella del numero; il nome è un po\' più stretto.',
-  'Ricevute · nome, data e numero stanno sulla stessa riga in cima, note e allegati in fondo sono più stretti: più spazio per le righe della ricevuta.',
-  'Ricevute · fondo grigio e campi bianchi con il bordo marcato; la casella in cui scrivi si accende di blu.'
+  'Ricevute · la casella delle Note si allunga da sola mentre scrivi, riga dopo riga, e torna bassa quando la svuoti.'
 ];
 function avvisoAggiornamento(){
   let visto=null;
