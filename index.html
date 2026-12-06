@@ -769,6 +769,20 @@ input.filtro-on,select.filtro-on{background:#f1f6fb!important;border-color:#a9c3
 #mReceipt .sheet-head.rec-out{background:#ff1a2d;border-bottom-color:#ff1a2d}
 #mReceipt .sheet-head.rec-in h2,#mReceipt .sheet-head.rec-out h2,#mReceipt .sheet-head.rec-in small,#mReceipt .sheet-head.rec-out small{color:#fff}
 #mReceipt .sheet-head.rec-in .btn,#mReceipt .sheet-head.rec-out .btn{background:#fff;color:#111;border-color:#fff}
+/* ===== CONTRIBUTO · PIU' NOMI SULLO SCHERMO =====
+   Tolta la spiegazione sotto la ricerca; riquadro di anno/quota/ricerca e
+   riquadri dei numeri più bassi; la tabella prende lo spazio che resta. */
+#contrib .card{padding:8px 12px;margin-bottom:8px}
+#contrib .card .grid{gap:8px}
+#contrib .card .field label{margin-bottom:2px;font-size:10px}
+#contrib .card input, #contrib .card select{padding-top:6px;padding-bottom:6px;font-size:15px}
+#contrib .sumbar{margin:0 0 8px;gap:6px}
+@media (min-width:760px){ #contrib .sumbar{grid-template-columns:repeat(6,minmax(0,1fr))} }
+#contrib .sumbar div{padding:4px 9px;border-radius:9px}
+#contrib .sumbar span{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#contrib .sumbar b{font-size:14.5px;margin-top:0}
+#contrib .sumbar b small{font-size:10px}
+#contrib .contrib-tw{max-height:calc(100dvh - 282px)}
 /* ===== ALTRE SEZIONI · PAGINA GRIGIA, PULSANTI E CAMPI BIANCHI =====
    Casse, Contributo, Rapporti, Anagrafiche, Beni, Dati, Archivio, Impostazioni:
    come nella pagina Ricevute, la pagina e i riquadri sono grigi e si staccano
@@ -1700,7 +1714,6 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
       <div class="field"><label>Quota mensile €</label><input id="cRate" inputmode="decimal" onchange="saveRate()"></div>
       <div class="field"><label>Cerca persona</label><span class="cercabox"><input id="qContribTab" placeholder="Nome o cognome…" oninput="renderContrib()"><button type="button" class="cercax" onclick="svuotaCerca('qContribTab')" aria-label="Cancella" title="Cancella">✕</button></span></div>
     </div>
-    <div class="warn" style="margin-top:12px">La colonna <b>Esente</b> serve per chi è stato esonerato dal contributo per decisione della maggioranza: la riga diventa d'ambra e <b>quella persona esce dall'atteso dell'anno</b>. Quello che ha già versato resta contato nel raccolto: si toglie l'obbligo, non i soldi arrivati.</div>
   </div>
   <div class="sumbar" id="cTotals"></div>
   <div class="contrib-tw"><table><thead id="cHead"></thead><tbody id="cBody"></tbody></table></div>
@@ -2720,7 +2733,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.19', VERSIONE_DATA='6 dicembre 2026';
+const VERSIONE='16.20', VERSIONE_DATA='6 dicembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -11869,7 +11882,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Casse, Rapporti, Contributo, Anagrafiche, Beni, Dati, Archivio e Impostazioni · la pagina è grigia e i pulsanti bianchi hanno il bordo grigio scuro, le caselle sono bianche con il bordo marcato: si distinguono meglio dalla pagina.'
+  'Contributo · tolta la spiegazione sotto la ricerca, riquadri della ricerca e dei numeri più bassi: sullo schermo si vedono più nomi.'
 ];
 function avvisoAggiornamento(){
   let visto=null;

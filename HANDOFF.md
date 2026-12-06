@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.19
+Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.20
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -112,3 +112,11 @@ pulsanti bianchi con bordo grigio scuro, pagina grigia; «non toccare nient'altr
   bianchi, bordo 1.5px `#4f5b69`. Pulsanti colorati (green/red/blue/gold/dark/grigio/share/bordo-rosso/on) invariati.
 - Home, Ricevute, Analisi, Guida e le finestre (modali) NON toccate.
 - Uguale in campo V4.18 e sdarm-conf v2.18. Provato nel browser del Mac (sfondo grigio solo nelle 8 sezioni). Non ancora su iPad.
+
+## v16.20 · Contributo: più nomi sullo schermo (6 dicembre 2026)
+Richiesta di Ovidiu: togliere la scritta sotto la ricerca, abbassare il riquadro della ricerca e i riquadri dei numeri.
+- HTML: tolto il `<div class="warn">` sulla colonna Esente dentro `#contrib .card`.
+- CSS blocco «CONTRIBUTO · PIU' NOMI SULLO SCHERMO» (prima di «ALTRE SEZIONI»): card padding 8/12, campi 6px,
+  `#cTotals` 6 colonne da 760 px, riquadri 4px/9px, cifre 14.5px; tabella `max-height:calc(100dvh - 282px)`.
+- Su iPad orizzontale (1180×820): riquadro ricerca 181→71 px, numeri 79→44 px, tabella fino in fondo allo schermo.
+- Solo chiese (campo e sdarm-conf non hanno la sezione Contributo). Non ancora provato su iPad vero.
