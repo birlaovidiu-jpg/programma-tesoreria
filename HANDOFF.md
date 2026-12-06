@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 4 dicembre 2026 · Versione 16.18
+Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.19
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -101,3 +101,14 @@ Stessi blocchi CSS e stessa riga nome-data-numero; la regola della barra dei pul
   1.5px `#a9b5c4`, alone blu in scrittura, `.seg` `#c5cdd8`, pillole con bordo marcato (l'attiva resta nera),
   riquadri Dal/Al con bordo marcato e alone blu (`:focus-within`). `.filtro-on` invariato (ha `!important`).
 - Uguale anche in campo V4.17 e sdarm-conf v2.17. Provato nel browser del Mac. Non ancora su iPad.
+
+## v16.19 · Altre sezioni · pagina grigia, pulsanti bianchi bordati (6 dicembre 2026)
+Richiesta di Ovidiu: Casse, Rapporti, Contributo, Anagrafiche, Dati, Archivio, Impostazioni, Beni come le Ricevute;
+pulsanti bianchi con bordo grigio scuro, pagina grigia; «non toccare nient'altro».
+- Solo CSS, blocco «ALTRE SEZIONI · PAGINA GRIGIA, PULSANTI E CAMPI BIANCHI» subito prima del blocco filtri Ricevute.
+  Sezioni: `#funds #contrib #reports #people #assets #data #archive #settings` (campo/conf non hanno `#contrib`: innocuo).
+- `.main:has(> #X.active)` fondo `#d9dee6`; `.card` `#e5e9ef` bordo `#c4cdd8`; caselle bianche bordo 1.5px `#a9b5c4`,
+  alone blu; sola lettura grigie. Pulsanti senza colore (`.btn` nudo e `.btn.light`) e pillole non attive:
+  bianchi, bordo 1.5px `#4f5b69`. Pulsanti colorati (green/red/blue/gold/dark/grigio/share/bordo-rosso/on) invariati.
+- Home, Ricevute, Analisi, Guida e le finestre (modali) NON toccate.
+- Uguale in campo V4.18 e sdarm-conf v2.18. Provato nel browser del Mac (sfondo grigio solo nelle 8 sezioni). Non ancora su iPad.
