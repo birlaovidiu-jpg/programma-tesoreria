@@ -783,6 +783,47 @@ input.filtro-on,select.filtro-on{background:#f1f6fb!important;border-color:#a9c3
 #contrib .sumbar b{font-size:14.5px;margin-top:0}
 #contrib .sumbar b small{font-size:10px}
 #contrib .contrib-tw{max-height:calc(100dvh - 282px)}
+/* ===== ANALISI · PAGINA GRIGIA COME LE ALTRE SEZIONI ===== */
+.main:has(> #analisi.active){background:#d9dee6}
+#analisi .card{background:#e5e9ef;border-color:#c4cdd8}
+#analisi .an-lab{color:#3e4b5c}
+#analisi input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]){background-color:#fff;border:1.5px solid #a9b5c4;box-shadow:inset 0 1px 2px rgba(22,32,44,.08)}
+#analisi input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=color]):not([type=range]):focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3.5px rgba(26,93,168,.22)}
+#analisi .btn:not(.green):not(.red):not(.blue):not(.gold):not(.dark):not(.grigio):not(.share):not(.bordo-rosso):not(.on), #analisi .an-chips button:not(.on), #analisi .an-catbtn{background:#fff;border:1.5px solid #4f5b69;color:#1f2a36}
+#analisi .an-chips button.conf:not(.on){border-style:dashed}
+#analisi .seg{background:#c5cdd8}
+#analisi .an-fondo{border-top-color:#c4cdd8}
+/* ===== ANALISI E ANAGRAFICHE · PIU' SPAZIO SULLO SCHERMO =====
+   Tolte le scritte di spiegazione; filtri, riquadri dei totali e righe
+   dei nomi più bassi, così sull'iPad si vede di più. */
+#analisi .an-filtri{gap:8px;padding:9px 12px;margin-bottom:8px}
+#analisi .an-riga{gap:8px 18px}
+#analisi .an-lab{margin-bottom:3px;font-size:10px}
+#analisi .an-chips button, #analisi .an-catbtn{padding:5px 11px;font-size:12.5px}
+#analisi .an-mesi button{padding:5px 3px}
+#analisi .an-date input{padding-top:6px;padding-bottom:6px}
+#analisi .an-fondo{padding-top:7px}
+#analisi .an-fondo .btn.sm{min-height:34px;padding:5px 11px}
+#analisi .an-tot{gap:8px;margin-bottom:8px}
+#analisi .an-t{padding:6px 12px 6px 16px}
+#analisi .an-t b{margin-top:1px;font-size:clamp(13.5px,2vw,20px)}
+#people .anag{gap:8px}
+#people .anag>.card{padding:9px 12px}
+#people .anag>.card>h3{margin:0 0 6px}
+#people .anag>.card>.grid{gap:6px 8px;margin-bottom:6px}
+#people .anag .field label{margin-bottom:2px;font-size:10px}
+#people .anag input{padding-top:7px;padding-bottom:7px}
+#people .anag .tick{padding-top:7px;padding-bottom:7px;min-height:0}
+#people .anag .toolbar{gap:6px}
+#people .anag .toolbar .btn{min-height:38px;padding:6px 12px;font-size:14.5px}
+#people .anag #anaConta{margin-top:6px!important;margin-bottom:0}
+#people .anag .rowlist{margin-top:6px!important;gap:5px}
+#people .ana-pari{height:45px!important}
+#people .rowitem{padding:6px 9px;gap:4px 8px}
+#people .rowitem b{font-size:13.5px}
+#people .rowitem small{font-size:11px;line-height:1.3;display:inline-block;margin-right:9px}
+#people .rowitem .rr{gap:5px}
+#people .rowitem .rr .btn.sm{min-height:32px;padding:4px 8px;font-size:12.5px;border-radius:8px}
 /* ===== ALTRE SEZIONI · PAGINA GRIGIA, PULSANTI E CAMPI BIANCHI =====
    Casse, Contributo, Rapporti, Anagrafiche, Beni, Dati, Archivio, Impostazioni:
    come nella pagina Ricevute, la pagina e i riquadri sono grigi e si staccano
@@ -1833,7 +1874,6 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
   <div class="card" id="anCardMain">
     <div class="an-tit"><h3>Entrate e uscite per mese</h3><span class="an-sotto" id="anSotto"></span></div>
     <div class="an-scroll"><div id="anGrafico" class="an-box"></div></div>
-    <p class="an-hint">Passa sopra una colonna, o toccala, per vedere l'importo esatto: si aprono anche i movimenti che lo compongono.</p>
   </div>
 
   <div class="an-due" id="anDue">
@@ -1862,7 +1902,6 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
   <div class="anag">
     <div class="card ana-add-c">
       <h3>➕ Aggiungi un contribuente</h3>
-      <p>Ogni nome scritto in una ricevuta entra in rubrica da solo: qui lo prepari prima, con il telefono.</p>
       <div class="grid pe-grid">
         <div class="field"><label>Nome e cognome</label><input id="newContrib" placeholder="Nome e cognome"></div>
         <div class="field"><label>&nbsp;</label>
@@ -1875,14 +1914,10 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
         <button class="btn green" style="flex:1 1 190px" onclick="addPerson('contributors')">+ Aggiungi alla rubrica</button>
         <button class="btn blue" style="flex:1 1 190px" onclick="nuovaScheda('contributors')">📋 Nuova scheda completa</button>
       </div>
-      <div class="note" style="margin-top:8px;font-size:12px"><b>Nuova scheda completa</b> apre subito tutta la scheda:
-        membro o ospite, <b>da quando è entrato</b>, telefono e note, tutto in una volta. Il tasto verde invece aggiunge
-        di corsa solo nome e telefono.</div>
     </div>
 
     <div class="card ana-add-f">
       <h3>➕ Aggiungi un fornitore</h3>
-      <p>Ogni fornitore scritto in una uscita entra in rubrica da solo: qui lo prepari prima, con il telefono.</p>
       <div class="grid">
         <div class="field wide"><label>Ragione sociale o nome</label><input id="newSupp" placeholder="Ragione sociale o nome"></div>
         <div class="field wide"><label>Telefono</label><input id="newSuppTel" type="tel" inputmode="tel" placeholder="+39 …"></div>
@@ -1895,7 +1930,6 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
 
     <div class="card ana-find-c">
       <h3>🔎 Cerca un contribuente</h3>
-      <p>Tocca un nome per aprire la sua scheda con <b>tutte le sue ricevute</b>, il totale e l'estratto.</p>
       <span class="cercabox"><input id="qContrib" placeholder="Cerca per nome o telefono…" oninput="renderPeople()"><button type="button" class="cercax" onclick="svuotaCerca('qContrib')" aria-label="Cancella" title="Cancella">✕</button></span>
       <div class="conta" id="anaConta" style="margin-top:10px"></div>
       <div class="rowlist" id="contribList" style="margin-top:10px"></div>
@@ -1903,7 +1937,6 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
 
     <div class="card ana-find-f">
       <h3>🔎 Cerca un fornitore</h3>
-      <p>Tocca un nome per aprire la sua scheda con <b>tutte le uscite</b> pagate a quel fornitore.</p>
       <span class="cercabox"><input id="qSupp" placeholder="Cerca per nome o telefono…" oninput="renderPeople()"><button type="button" class="cercax" onclick="svuotaCerca('qSupp')" aria-label="Cancella" title="Cancella">✕</button></span>
       <!-- tiene il posto delle pillole dell'altra scheda: così i due elenchi
            partono dalla stessa altezza e la pagina resta allineata -->
@@ -2733,7 +2766,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.20', VERSIONE_DATA='6 dicembre 2026';
+const VERSIONE='16.21', VERSIONE_DATA='6 dicembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -11882,7 +11915,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Contributo · tolta la spiegazione sotto la ricerca, riquadri della ricerca e dei numeri più bassi: sullo schermo si vedono più nomi.'
+  'Analisi · pagina grigia come le altre sezioni. Analisi e Anagrafiche · tolte le scritte di spiegazione, filtri, totali e righe dei nomi più bassi: sull\'iPad si vede di più.'
 ];
 function avvisoAggiornamento(){
   let visto=null;

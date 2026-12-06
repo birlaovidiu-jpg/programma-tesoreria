@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.20
+Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.21
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -120,3 +120,12 @@ Richiesta di Ovidiu: togliere la scritta sotto la ricerca, abbassare il riquadro
   `#cTotals` 6 colonne da 760 px, riquadri 4px/9px, cifre 14.5px; tabella `max-height:calc(100dvh - 282px)`.
 - Su iPad orizzontale (1180×820): riquadro ricerca 181→71 px, numeri 79→44 px, tabella fino in fondo allo schermo.
 - Solo chiese (campo e sdarm-conf non hanno la sezione Contributo). Non ancora provato su iPad vero.
+
+## v16.21 · Analisi e Anagrafiche · più spazio, Analisi grigia (6 dicembre 2026)
+Richiesta di Ovidiu: «fai lo stesso anche su analisi e anagrafiche» (come Contributo v16.20) + «analisi la pagina grigia come in altri sezioni».
+- HTML tolto: `<p class="an-hint">` sotto il grafico; in `#people .anag` i 4 `<p>` di spiegazione sotto gli `<h3>` e la `.note` «Nuova scheda completa».
+- CSS blocchi «ANALISI · PAGINA GRIGIA…» e «ANALISI E ANAGRAFICHE · PIU' SPAZIO…» (prima di «ALTRE SEZIONI»).
+  Analisi: stessi colori delle altre sezioni (chips e `.an-catbtn` bianchi bordo `#4f5b69`); filtri, `.an-t` totali più bassi.
+  Anagrafiche: card, campi, pulsanti più bassi; `.rowitem` compatte (righe piccole affiancate, pulsanti 32px):
+  riga 175→72 px, elenco parte a 529 px invece di 853 (iPad 1180×820). `.ana-pari` 45px per allineare i due elenchi.
+- Uguale in campo V4.19 e sdarm-conf v2.19. Provato nel browser del Mac in formato iPad. Non ancora su iPad vero.
