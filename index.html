@@ -1771,7 +1771,7 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
     </div>
     <div class="grid">
       <div class="field"><label>Mese</label><select id="rpMonth" onchange="renderReport()"></select></div>
-      <div class="field"><label>Anno</label><input id="rpYear" type="number" onchange="renderReport()"></div>
+      <div class="field"><label>Anno</label><select id="rpYear" onchange="renderReport()"></select></div>
       <div class="field wide"><label>Note per il tesoriere del Campo</label><textarea id="rpNotes" oninput="saveRpNote()" onblur="saveRpNote(true)" placeholder="Somme trattenute, versamenti parziali, spiegazioni…"></textarea></div>
       <!-- gli allegati di QUESTO mese: partono insieme al rapporto -->
       <div class="field wide"><label>Allegati del rapporto · PDF e foto</label>
@@ -1834,8 +1834,9 @@ html.tocco .line .l-fundbtn:disabled{background:#f2f4f7;color:var(--muted);curso
   <div class="card">
     <h3>📜 Rapporti inviati al Campo</h3>
     <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px">Ogni rapporto resta qui com'era il giorno dell'invio: importi e note.</p>
-    <div class="grid" style="margin-bottom:10px">
-      <div class="field wide"><label>Cerca</label><input id="txQ" placeholder="Mese, anno, deposito, parola nelle note…" oninput="renderTx()"></div>
+    <div class="grid" style="margin-bottom:10px;grid-template-columns:minmax(0,1fr) 150px">
+      <div class="field"><label>Cerca</label><input id="txQ" placeholder="Mese, anno, deposito, parola nelle note…" oninput="renderTx()"></div>
+      <div class="field"><label>Anno</label><select id="txAnno" onchange="renderTx()"></select></div>
     </div>
     <div class="rowlist" id="txList"></div>
   </div>
@@ -2766,7 +2767,7 @@ const DEFAULTS={
 /* Il numero di versione serve a una cosa sola ma importante: capire in due
    secondi se il file aperto è l'ultimo o è quello vecchio rimasto nella
    memoria del browser. Va cambiato a ogni modifica del programma. */
-const VERSIONE='16.21', VERSIONE_DATA='6 dicembre 2026';
+const VERSIONE='16.22', VERSIONE_DATA='27 dicembre 2026';
 let state=load(), draft=null, viewId=null, pendingSend=null;
 /* aperta mentre una ricevuta si sta registrando: impedisce il doppio tocco */
 let salvataggioInCorso=false;
@@ -7350,15 +7351,31 @@ function meseDaInviare(){
 function posizionaMeseRapporto(){
   const {y,m}=meseDaInviare();
   if($('rpMonth')) $('rpMonth').value=m;
-  if($('rpYear')) $('rpYear').value=y;
+  riempiAnnoRapporto(y);
+}
+/* ---------- LA TENDINA DELL'ANNO DEL RAPPORTO MENSILE ----------
+   Dal primo anno con ricevute o rapporti fino a quest'anno (l'anno scorso c'e'
+   sempre). Un anno fuori elenco, chiesto dal programma, si aggiunge da solo:
+   senza, la tendina resterebbe vuota e il rapporto non avrebbe un anno. */
+function riempiAnnoRapporto(voluto){
+  const s=$('rpYear'); if(!s) return;
+  const ora=new Date().getFullYear(), scelto=Number(voluto||s.value)||ora;
+  const anni=[ora-1,ora,scelto,Number(state.settings.year),
+    ...(state.receipts||[]).map(r=>Number(String(r.date||'').slice(0,4))),
+    ...(state.reports||[]).map(r=>Number(String(r.key||'').slice(0,4)))]
+    .filter(a=>a>=1990&&a<=2100);
+  const da=Math.min(...anni), a=Math.max(...anni);
+  s.innerHTML=Array.from({length:a-da+1},(_,i)=>`<option value="${a-i}">${a-i}</option>`).join('');
+  s.value=scelto;
 }
 function renderReports(primoIngresso){
   if(!$('rpMonth').options.length){
     $('rpMonth').innerHTML=MONTHS.map((n,i)=>`<option value="${i+1}">${meseM(i)}</option>`).join('');
-    $('rpYear').value=state.settings.year;
+    riempiAnnoRapporto(state.settings.year);
     chRipristinaSel();
     posizionaMeseRapporto();
   }else if(primoIngresso) posizionaMeseRapporto();
+  riempiAnnoRapporto();
   renderReport(); renderChurchPreview(); renderTx();
 }
 
@@ -7896,7 +7913,14 @@ function renderTx(){
   const q=($('txQ')?.value||'').toLowerCase().trim();
   const list=(state.reports||[]).slice()
     .sort((a,b)=>String(b.key).localeCompare(String(a.key)));
+  /* la tendina degli anni si riempie con quelli dei rapporti che ci sono davvero */
+  const sa=$('txAnno'), prima=sa.value;
+  const anni=[...new Set(list.map(r=>String(r.key).slice(0,4)))].sort((a,b)=>b-a);
+  sa.innerHTML='<option value="">Tutti gli anni</option>'+anni.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');
+  sa.value=anni.includes(prima)?prima:'';
+  const fa=sa.value;
   const shown=list.filter(r=>{
+    if(fa&&String(r.key).slice(0,4)!==fa) return false;
     if(!q) return true;
     const y=Number(String(r.key).slice(0,4)), m=Number(String(r.key).slice(5,7));
     const hay=[r.key,MONTHS[m-1]||'',mese(m-1),y,r.box,tn(r.box),r.notes,euro(r.total),
@@ -7923,7 +7947,7 @@ function renderTx(){
 }
 /* apre il PDF di un rapporto già inviato, esattamente com'era partito */
 function openSentReport(y,m){
-  $('rpMonth').value=m; $('rpYear').value=y; renderReport();
+  $('rpMonth').value=m; riempiAnnoRapporto(y); renderReport();
   let f; try{f=fieldDocs(y,m)}catch(e){console.error(e);toast('Non riesco a ricostruire il rapporto');return}
   openPdf(f.pdf,f.pdf.name);
 }
@@ -11915,7 +11939,7 @@ async function autoBackupTick(subito){
    localStorage (per dispositivo). Browser vuoto = niente da aggiornare:
    la versione si segna e basta. Sta sotto la schermata di blocco (z-index). */
 const NOVITA=[
-  'Analisi · pagina grigia come le altre sezioni. Analisi e Anagrafiche · tolte le scritte di spiegazione, filtri, totali e righe dei nomi più bassi: sull\'iPad si vede di più.'
+  'Rapporti · l\'anno del rapporto mensile si sceglie da una tendina, come il mese. In basso, nell\'elenco dei rapporti inviati, una tendina mostra solo l\'anno scelto.'
 ];
 function avvisoAggiornamento(){
   let visto=null;
@@ -19278,7 +19302,7 @@ ro:{
 'Tutti i nomi — o le prime lettere':'Toate numele — sau primele litere',
 'Descrizione, note, numero…':'Descriere, note, număr…',
 'Cerca per nome o telefono…':'Caută după nume sau telefon…',
-'Mese, anno, deposito, parola nelle note…':'Lună, an, depozit, cuvânt din note…',
+'Mese, anno, deposito, parola nelle note…':'Lună, an, depozit, cuvânt din note…','Tutti gli anni':'Toți anii',
 'Descrizione, categoria, note, chi l\'ha comprato…':'Descriere, categorie, note, cine l-a cumpărat…',
 'Cancella':'Șterge',
 'Es. Banca Intesa, Cassa piccola…':'Ex. Banca Transilvania, Casa mică…',
@@ -19383,7 +19407,7 @@ en:{
 'Tutti i nomi — o le prime lettere':'All names — or the first letters',
 'Descrizione, note, numero…':'Description, notes, number…',
 'Cerca per nome o telefono…':'Search by name or phone…',
-'Mese, anno, deposito, parola nelle note…':'Month, year, account, word in the notes…',
+'Mese, anno, deposito, parola nelle note…':'Month, year, account, word in the notes…','Tutti gli anni':'All years',
 'Descrizione, categoria, note, chi l\'ha comprato…':'Description, category, notes, who bought it…',
 'Cancella':'Clear',
 'Es. Banca Intesa, Cassa piccola…':'E.g. Bank account, Petty cash…',
@@ -19488,7 +19512,7 @@ es:{
 'Tutti i nomi — o le prime lettere':'Todos los nombres — o las primeras letras',
 'Descrizione, note, numero…':'Descripción, notas, número…',
 'Cerca per nome o telefono…':'Busca por nombre o teléfono…',
-'Mese, anno, deposito, parola nelle note…':'Mes, año, depósito, palabra en las notas…',
+'Mese, anno, deposito, parola nelle note…':'Mes, año, depósito, palabra en las notas…','Tutti gli anni':'Todos los años',
 'Descrizione, categoria, note, chi l\'ha comprato…':'Descripción, categoría, notas, quién lo compró…',
 'Cancella':'Borrar',
 'Es. Banca Intesa, Cassa piccola…':'Ej. Banco, Caja pequeña…',
@@ -19593,7 +19617,7 @@ pt:{
 'Tutti i nomi — o le prime lettere':'Todos os nomes — ou as primeiras letras',
 'Descrizione, note, numero…':'Descrição, notas, número…',
 'Cerca per nome o telefono…':'Procura por nome ou telefone…',
-'Mese, anno, deposito, parola nelle note…':'Mês, ano, depósito, palavra nas notas…',
+'Mese, anno, deposito, parola nelle note…':'Mês, ano, depósito, palavra nas notas…','Tutti gli anni':'Todos os anos',
 'Descrizione, categoria, note, chi l\'ha comprato…':'Descrição, categoria, notas, quem o comprou…',
 'Cancella':'Limpar',
 'Es. Banca Intesa, Cassa piccola…':'Ex. Banco, Caixa pequena…',

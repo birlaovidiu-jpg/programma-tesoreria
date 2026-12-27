@@ -1,6 +1,6 @@
 # HANDOFF · Tesoreria chiese (programma-tesoreria)
 
-Ultimo aggiornamento: 6 dicembre 2026 · Versione 16.21
+Ultimo aggiornamento: 27 dicembre 2026 · Versione 16.22
 
 ## Il progetto
 App web a file unico (`index.html` + `sw.js`) per la tesoreria della chiesa. Usata soprattutto su iPad
@@ -129,3 +129,13 @@ Richiesta di Ovidiu: «fai lo stesso anche su analisi e anagrafiche» (come Cont
   Anagrafiche: card, campi, pulsanti più bassi; `.rowitem` compatte (righe piccole affiancate, pulsanti 32px):
   riga 175→72 px, elenco parte a 529 px invece di 853 (iPad 1180×820). `.ana-pari` 45px per allineare i due elenchi.
 - Uguale in campo V4.19 e sdarm-conf v2.19. Provato nel browser del Mac in formato iPad. Non ancora su iPad vero.
+
+## v16.22 · Rapporti · tendine per anno (27 dicembre 2026)
+Richiesta di Ovidiu: la tendina per anno nel rapporto mensile, e una anche in basso dove ci sono tutti i rapporti, col campo Cerca più stretto.
+- `#rpYear` ora è un `<select>`. Lo riempie `riempiAnnoRapporto(voluto)` (subito prima di `renderReports`): dal primo anno con
+  ricevute o rapporti a quest'anno, sempre compreso l'anno scorso. **Trappola**: per cambiare anno da codice usare
+  `riempiAnnoRapporto(y)`, mai `$('rpYear').value=y` (se l'anno non è in elenco la tendina resta vuota e l'anno diventa 0).
+- «Rapporti inviati»: nuova `#txAnno` (150 px) accanto a `#txQ`, sulla stessa riga anche su telefono. La riempie `renderTx()` con gli
+  anni dei rapporti presenti; anno e ricerca si sommano.
+- Aggiunta la traduzione di «Tutti gli anni» (ro, en, es, pt), che in chiese mancava.
+- Uguale in chiese v16.22, campo V4.20, sdarm-conf v2.20. Provato nel browser del Mac con rapporti finti (iPad e telefono solo come formato). Non ancora su iPad vero.
